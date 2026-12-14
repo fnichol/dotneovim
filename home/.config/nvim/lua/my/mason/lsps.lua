@@ -221,15 +221,16 @@ local configuration = {
     -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#tailwindcss
     settings = {},
   },
-  -- Language server for Taplo, a TOML toolkit.
+  -- Tombi is a powerful toolkit that provides a TOML Formatter, Linter, and
+  -- Language Server to help you maintain clean and consistent TOML files.
   --
-  -- https://taplo.tamasfe.dev/cli/usage/language-server.html
-  taplo = {
+  -- https://tombi-toml.github.io/tombi/v1.12.0/docs/language-server/
+  tombi = {
     -- Mason package not available on OpenBSD
     install_and_use_condition = function()
       return not sys.on_openbsd()
     end,
-    -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#taplo
+    -- https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#tombi
     settings = {},
   },
   -- Language server for TypeScript that wraps `tsserver`
