@@ -13,6 +13,18 @@ require("my.options")
 -- [[ Basic Keymaps ]]
 require("my.keymaps")
 
+-- NOTE: some plugins still call the deprecated `vim.F.if_nil`, so point it at
+-- its replacement. Remove once `:checkhealth vim.deprecated` is clean without
+-- this.
+--
+-- As of 2026-12-23 the following plugins make calls to `if_nil`:
+-- - telescope.nvim (fixed on main but pending a tagged release greater than 0.2.1)
+-- - plenary.nvim (due to be archived in Q2 2026 which is dependent upon by several plugins)
+-- - bufferline.nvim (no upstream fix yet)
+if vim.nonnil then
+  vim.F.if_nil = vim.nonnil
+end
+
 -- [[ Install `lazy.nvim` plugin manager, configure, and install plugins ]]
 require("my.lazy")
 
