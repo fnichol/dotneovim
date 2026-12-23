@@ -381,7 +381,7 @@ return {
   -- https://github.com/mrcjkb/rustaceanvim
   {
     "mrcjkb/rustaceanvim",
-    version = "^6",
+    version = "^9",
     ft = { "rust" },
     opts = {
       tools = {
